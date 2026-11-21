@@ -1,0 +1,11 @@
+.footer-link,
+.social-link {
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-link:hover,
+.social-link:hover {
+  color: #fff;
+}

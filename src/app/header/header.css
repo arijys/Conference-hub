@@ -1,0 +1,7 @@
+.navbar-brand i {
+  font-size: 1.4rem;
+}
+
+.nav-link.active {
+  color: var(--bs-primary) !important;
+}

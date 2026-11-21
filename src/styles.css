@@ -1,0 +1,8 @@
+/* Styles globaux */
+body {
+  background-color: #f5f7fb;
+}
+
+html {
+  scroll-behavior: smooth;
+}

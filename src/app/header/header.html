@@ -1,0 +1,24 @@
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="#">
+      <i class="bi bi-mic-fill text-primary"></i> ConfHub
+    </a>
+
+    <button class="navbar-toggler" type="button" (click)="toggleMenu()"
+            [attr.aria-expanded]="menuOpen" aria-label="Ouvrir le menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" [class.show]="menuOpen">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-lg-2">
+        <li class="nav-item"><a class="nav-link active fw-semibold" aria-current="page" href="#">Accueil</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Conférences</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">À propos</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+      </ul>
+      <a class="btn btn-outline-primary ms-lg-3" href="#">
+        <i class="bi bi-person me-1"></i> Se connecter
+      </a>
+    </div>
+  </div>
+</nav>
