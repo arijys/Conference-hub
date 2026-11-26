@@ -1,67 +1,51 @@
 import { Component } from '@angular/core';
-import { DatePipe, registerLocaleData } from '@angular/common';
-import localeFr from '@angular/common/locales/fr';
+import { CommonModule} from '@angular/common';
+import {FormsModule} from '@angular/forms';
 import { Conference } from '../models/conference';
-
-// Permet d'afficher les dates en français (ex : « samedi 5 décembre 2026 »)
-registerLocaleData(localeFr);
 
 @Component({
   selector: 'app-home',
-  imports: [DatePipe],
+  imports: [CommonModule,FormsModule],
   templateUrl: './home.html',
-  styleUrl: './home.css'
+  styleUrl: './home.css',
 })
 export class Home {
-  // Liste statique des conférences
-  conferences: Conference[] = [
-    {
-      id: 1,
-      picture: 'https://picsum.photos/seed/angular-summit/600/400',
-      title: 'Angular Summit 2026',
-      date: new Date('2026-12-05T09:00:00'),
-      address: 'Palais des Congrès, Cotonou, Bénin',
-      available_Places: 120
-    },
-    {
-      id: 2,
-      picture: 'https://picsum.photos/seed/web-mobile/600/400',
-      title: 'Web & Mobile Dev Days',
-      date: new Date('2026-12-12T10:00:00'),
-      address: 'Centre de conférences, Dakar, Sénégal',
-      available_Places: 15
-    },
-    {
-      id: 3,
-      picture: 'https://picsum.photos/seed/ia-data/600/400',
-      title: 'IA & Data Science Forum',
-      date: new Date('2027-01-23T09:30:00'),
-      address: 'Plateau, Abidjan, Côte d\'Ivoire',
-      available_Places: 80
-    },
-    {
-      id: 4,
-      picture: 'https://picsum.photos/seed/cloud-devops/600/400',
-      title: 'Cloud & DevOps Meetup',
-      date: new Date('2027-02-06T14:00:00'),
-      address: 'Bonanjo, Douala, Cameroun',
-      available_Places: 0
-    },
-    {
-      id: 5,
-      picture: 'https://picsum.photos/seed/cyber-connect/600/400',
-      title: 'Cybersécurité Connect',
-      date: new Date('2027-03-13T09:00:00'),
-      address: 'Boulevard du 13 Janvier, Lomé, Togo',
-      available_Places: 45
-    },
-    {
-      id: 6,
-      picture: 'https://picsum.photos/seed/women-tech/600/400',
-      title: 'Women in Tech',
-      date: new Date('2027-04-10T10:00:00'),
-      address: 'Cité de la Culture, Tunis, Tunisie',
-      available_Places: 8
-    }
-  ];
+  title: string;
+  listConferences: Conference[];
+  searchTitle : string;
+
+  //1- 1method() to be executed in order
+  //instance Home
+  constructor() {}
+  //2- second method() to be executed
+  ngOnInit() {
+    this.title = 'Home';
+    this.listConferences = [
+      {
+        id: 1,
+        title: 'Angular Conference',
+        description: 'Angular Conference Developer',
+        address: 'ESPRIT-Tunisia',
+        nbr_Max: 50,
+        nbr_Participation: 48,
+        date: '10-12-2026',
+        picture:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv8Q9Y17iP9yV07pJQIuBtfKqoy5nKcP_GiIamFG9udg&s=10',
+      },
+      {
+        id: 2,
+        title: 'Angular React',
+        description: 'Angular Conference Developer',
+        address: 'ESPRIT-Tunisia',
+        nbr_Max: 50,
+        nbr_Participation: 50,
+        date: '10-11-2026',
+        picture:
+          'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5agxXUSsI3J6nJYssKdxaZEO5xpTCsh4P6U4qKGXH2w&s=10',
+      },
+    ];
+  }
+  participate(conference: Conference): void {
+    conference.nbr_Participation++;
+  }
 }
